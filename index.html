@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazing Snake</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div>
+                <h1>Amazing Snake</h1>
+                <p>Eat apples, avoid hurdles!</p>
+            </div>
+            <div class="score-board">
+                <div class="score-card">
+                    <span class="score-label">Score</span>
+                    <span id="score" class="score-value">0</span>
+                </div>
+                <div class="score-card high-score">
+                    <span class="score-label">High Score</span>
+                    <span id="highScore" class="score-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <div id="overlay" class="overlay">
+                <h2 id="overlayTitle">Ready to Play?</h2>
+                <p id="overlayMessage">Use Arrow Keys or WASD to move.</p>
+                <button id="actionBtn" class="btn">Start Game</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+:root {
+    /* Vibrant, non-dark, non-pure-white color palette */
+    --bg-gradient-start: #e0f2fe; /* Light sky blue */
+    --bg-gradient-end: #ede9fe; /* Soft lavender */
+    --text-primary: #1e293b; /* Slate 800 - readable but not stark black */
+    --text-secondary: #475569; /* Slate 600 */
+    
+    --board-bg: rgba(248, 250, 252, 0.6); /* Translucent off-white for glassmorphism */
+    --board-border: rgba(148, 163, 184, 0.3);
+    
+    --snake-head: #0ea5e9; /* Sky 500 */
+    --snake-body: #38bdf8; /* Sky 400 */
+    
+    --food-color: #f43f5e; /* Rose 500 */
+    
+    --hurdle-color: #f59e0b; /* Amber 500 */
+    --hurdle-warning: rgba(245, 158, 11, 0.5);
+    
+    --btn-primary: #ec4899; /* Pink 500 */
+    --btn-hover: #db2777; /* Pink 600 */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.game-container {
+    background: var(--board-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--board-border);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 500px;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #0ea5e9, #ec4899);
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-bottom: 0.25rem;
+}
+
+p {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.score-board {
+    display: flex;
+    gap: 1rem;
+}
+
+.score-card {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    border: 1px solid var(--board-border);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.score-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.score-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.canvas-container {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #e2e8f0; /* Inner grid background (slate 200) */
+    box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.05); border: 2px solid var(--board-border);
+    width: 400px;
+    height: 400px;
+    margin: 0 auto;
+}
+
+canvas {
+    display: block;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, 0.85); /* Frosty overlay */
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.overlay p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.btn {
+    background: var(--btn-primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
+    box-shadow: 0 10px 15px -3px rgba(236, 72, 153, 0.3), 0 4px 6px -2px rgba(236, 72, 153, 0.15);
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.btn:active {
+    transform: translateY(1px) scale(0.98);
+}
